@@ -1,0 +1,32 @@
+{
+  "name": "cyclade-blood-mcp",
+  "version": "0.1.0",
+  "description": "MCP server bridge: run Cyclade's AI-native browser perception, Commit Gate and .webmcp replay on top of the lightweight Blood Browser engine via CDP.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "cyclade-blood-mcp": "./bin/cyclade-blood-mcp.mjs"
+  },
+  "main": "./src/launcher.mjs",
+  "scripts": {
+    "start": "node ./bin/cyclade-blood-mcp.mjs",
+    "test": "node --test test/e2e.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "browser",
+    "cyclade",
+    "blood-browser",
+    "cdp",
+    "automation",
+    "ai-agent",
+    "webmcp"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
