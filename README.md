@@ -118,6 +118,17 @@ cyclade-blood-mcp --allow-localhost --locale en-US
 | `CYCLADE_BIN` | Path to the `cyclade` executable (default: `cyclade` on `PATH`). |
 | `BLOOD_EXTRA_ARGS` | Extra space-separated flags appended to `blood-browser serve --cdp` (e.g. `--proxy-server=http://127.0.0.1:7890`). |
 
+> **Using an HTTP/SOCKS proxy?** Configure both sides — Cyclade's `--proxy` controls Cyclade's own network checks, while Blood Browser only proxies page traffic when given `--proxy-server`:
+> ```json
+> {
+>   "command": "/path/to/cyclade-blood-mcp",
+>   "args": ["--proxy", "http://127.0.0.1:23931"],
+>   "env": { "BLOOD_EXTRA_ARGS": "--proxy-server=http://127.0.0.1:23931" }
+> }
+> ```
+
+> **VPN fake-IP DNS (e.g. Amnezia `198.18.0.0/15`) and Anti-SSRF:** Cyclade classifies `198.18.0.0/15` as intranet. Navigating `about:blank -> target` works when `target` matches `--allow-private-origins 198.18.0.0/15`, but navigating from an already-open *public-IP* page straight to such a target is refused as a `public-to-private intranet pivot` (by design). Start from a fresh tab (`about:blank`) instead of weakening Anti-SSRF. Also note Blood Browser's open User-Agent gets HTTP 403 on bot-protected sites like Reddit — use a full Chromium or anti-detect browser there.
+
 Every MCP server process spawns its **own private Blood Browser** on an ephemeral loopback port (`--port 0`) and an **ephemeral CDP bridge port**, so multiple sessions can run side by side without port collisions or shared state. When the MCP client disconnects (stdin EOF / SIGTERM), the bridge tears down Cyclade and Blood Browser.
 
 ## Testing
